@@ -1,616 +1,798 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apteka Zdrowie - Twoja Apteka Online</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
-            line-height: 1.6;
-            color: #1a1a1a;
-            background-color: #ffffff;
-        }
-
-        /* Navigation */
-        nav {
-            background: white;
-            padding: 1.5rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #e5e5e5;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        nav .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #1a1a1a;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: -0.5px;
-        }
-
-        .logo::before {
-            content: "💚";
-            font-size: 1.8rem;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 3rem;
-        }
-
-        nav a {
-            color: #666;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-            font-weight: 500;
-        }
-
-        nav a:hover {
-            color: #1a1a1a;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
-            padding: 6rem 0;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(46, 204, 113, 0.05) 0%, transparent 70%);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            color: #666;
-            font-weight: 400;
-        }
-
-        .hero-image {
-            margin-top: 3rem;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-        }
-
-        .hero-image img {
-            width: 100%;
-            height: auto;
-            display: block;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #2ecc71;
-            color: white;
-            padding: 0.9rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-
-        .cta-button:hover {
-            background: #27ae60;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
-        }
-
-        /* Services Section */
-        .services {
-            padding: 6rem 0;
-            background: white;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 4rem;
-            color: #1a1a1a;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #e5e5e5;
-            transition: all 0.3s;
-        }
-
-        .service-card:hover {
-            transform: translateY(-5px);
-            border-color: #2ecc71;
-            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.1);
-        }
-
-        .service-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #f0f0f0 0%, #f8f8f8 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .service-content {
-            padding: 2rem;
-        }
-
-        .service-card h3 {
-            color: #1a1a1a;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-
-        .service-card p {
-            color: #666;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Info Section */
-        .info-section {
-            background: #f9f9f9;
-            padding: 6rem 0;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .info-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            border: 1px solid #e5e5e5;
-        }
-
-        .info-card h3 {
-            color: #1a1a1a;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            font-size: 1.1rem;
-        }
-
-        .info-card p {
-            margin-bottom: 0.8rem;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        .hours-list {
-            list-style: none;
-        }
-
-        .hours-list li {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid #f0f0f0;
-            color: #666;
-            font-size: 0.95rem;
-        }
-
-        .hours-list li:last-child {
-            border-bottom: none;
-        }
-
-        .contact-link {
-            color: #2ecc71;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .contact-link:hover {
-            text-decoration: underline;
-        }
-
-        /* Map Section */
-        .map-section {
-            background: white;
-            padding: 6rem 0;
-        }
-
-        .map-container {
-            margin-top: 3rem;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #e5e5e5;
-        }
-
-        .map-container iframe {
-            width: 100%;
-            height: 450px;
-            border: none;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            background: white;
-            padding: 6rem 0;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .testimonial {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 12px;
-            border: 1px solid #e5e5e5;
-            position: relative;
-        }
-
-        .testimonial-image {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: #e5e5e5;
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .testimonial p {
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            color: #666;
-            line-height: 1.7;
-        }
-
-        .rating {
-            color: #ffc107;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: #1a1a1a;
-            font-size: 0.95rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a1a1a;
-            color: white;
-            padding: 4rem 0 2rem;
-            margin-top: 0;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            color: white;
-            margin-bottom: 1.2rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-
-        .footer-section p {
-            color: #aaa;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.7rem;
-        }
-
-        .footer-section a {
-            color: #aaa;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .footer-section a:hover {
-            color: #2ecc71;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid #333;
-            padding-top: 2rem;
-            text-align: center;
-            color: #666;
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav ul {
-                gap: 1.5rem;
-                font-size: 0.9rem;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .map-container iframe {
-                height: 300px;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apteka Zdrowie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --paper:#F6F7F4;
+  --surface:#FFFFFF;
+  --surface-2:#EFF2ED;
+  --ink:#16211C;
+  --ink-2:#56655D;
+  --line:#DCE3DC;
+  --accent:#1B5E44;
+  --accent-soft:#E4EDE6;
+  --accent-contrast:#FFFFFF;
+  --amber:#8A5214;
+  --amber-soft:#F5EBDC;
+
+  --ill-line:#16211C;
+  --ill-fill:#E4EDE6;
+  --ill-paper:#FFFFFF;
+  --ill-accent:#1B5E44;
+
+  --map-ground:#E7EBE5;
+  --map-street:#FBFCFA;
+  --map-build:#D6DDD4;
+  --map-line:#B6C0B6;
+
+  --step--1:0.8125rem;
+  --step-0:1rem;
+  --step-1:1.1875rem;
+  --step-2:1.5rem;
+  --step-3:2rem;
+  --step-4:clamp(2.4rem,5.5vw,3.75rem);
+
+  --pad:clamp(1.25rem,4vw,2rem);
+  --gap:clamp(2rem,5vw,3.5rem);
+  --band:clamp(4rem,9vw,7rem);
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1512;
+    --surface:#161E1A;
+    --surface-2:#1C2621;
+    --ink:#E7EDE8;
+    --ink-2:#9AA9A0;
+    --line:#27332C;
+    --accent:#5EBA8C;
+    --accent-soft:#18271F;
+    --accent-contrast:#0F1512;
+    --amber:#D9A465;
+    --amber-soft:#241B10;
+
+    --ill-line:#8FA298;
+    --ill-fill:#1E2C25;
+    --ill-paper:#141C18;
+    --ill-accent:#5EBA8C;
+
+    --map-ground:#151D19;
+    --map-street:#202B25;
+    --map-build:#1B2520;
+    --map-line:#33423A;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1512;
+  --surface:#161E1A;
+  --surface-2:#1C2621;
+  --ink:#E7EDE8;
+  --ink-2:#9AA9A0;
+  --line:#27332C;
+  --accent:#5EBA8C;
+  --accent-soft:#18271F;
+  --accent-contrast:#0F1512;
+  --amber:#D9A465;
+  --amber-soft:#241B10;
+
+  --ill-line:#8FA298;
+  --ill-fill:#1E2C25;
+  --ill-paper:#141C18;
+  --ill-accent:#5EBA8C;
+
+  --map-ground:#151D19;
+  --map-street:#202B25;
+  --map-build:#1B2520;
+  --map-line:#33423A;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Karla",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:var(--step-0);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.15;text-wrap:balance;margin:0;letter-spacing:-0.01em;}
+p{margin:0;}
+ul{margin:0;padding:0;list-style:none;}
+a{color:inherit;}
+img,svg{display:block;max-width:100%;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+.wrap{max-width:1080px;margin:0 auto;padding-inline:var(--pad);}
+.band{padding-block:var(--band);}
+.eyebrow{
+  font-size:var(--step--1);font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:0.9rem;
+}
+.lede{color:var(--ink-2);font-size:var(--step-1);max-width:56ch;}
+.head{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:calc(var(--gap) * 0.9);}
+.head h2{font-size:var(--step-3);}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:0.9rem;}
+.brand{display:flex;align-items:center;gap:0.6rem;font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:var(--step-1);text-decoration:none;}
+.brand-mark{width:26px;height:26px;flex:none;}
+.nav-links{display:flex;gap:1.75rem;}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:var(--step--1);font-weight:600;transition:color .2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-tel{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-weight:700;font-size:var(--step--1);text-decoration:none;
+  color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+@media (max-width:800px){.nav-links{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(3rem,7vw,5.5rem) 0;}
+.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:var(--gap);align-items:center;}
+.hero h1{font-size:var(--step-4);margin-bottom:1.1rem;}
+.hero .lede{margin-bottom:1.9rem;}
+.hero-ill{width:100%;height:auto;}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-art{order:-1;max-width:420px;}
+}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:0.75rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.8rem 1.4rem;border-radius:999px;text-decoration:none;
+  font-weight:700;font-size:var(--step--1);letter-spacing:0.01em;
+  border:1.5px solid transparent;transition:transform .2s,background .2s,border-color .2s;
+}
+.btn-primary{background:var(--accent);color:var(--accent-contrast);}
+.btn-primary:hover{transform:translateY(-2px);}
+.btn-ghost{border-color:var(--line);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ---------- facts ---------- */
+.facts{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:clamp(3rem,6vw,4.5rem);
+}
+.fact{padding:1.6rem 1.5rem 1.6rem 0;}
+.fact + .fact{border-left:1px solid var(--line);padding-left:1.5rem;}
+.fact dt{font-family:"Zilla Slab",Georgia,serif;font-size:var(--step-2);font-weight:700;font-variant-numeric:tabular-nums;}
+.fact dd{margin:0.15rem 0 0;color:var(--ink-2);font-size:var(--step--1);}
+@media (max-width:700px){
+  .facts{grid-template-columns:1fr;}
+  .fact + .fact{border-left:0;border-top:1px solid var(--line);padding-left:0;}
+}
+
+/* ---------- asortyment ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.cards{grid-template-columns:1fr;}}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.card-art{background:var(--surface-2);padding:0.5rem;}
+.card-art svg{width:100%;height:auto;}
+.card-body{padding:1.35rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:0.4rem;}
+.card h3{font-size:var(--step-1);}
+.card p{color:var(--ink-2);font-size:var(--step--1);}
+.tag{
+  align-self:flex-start;margin-top:0.5rem;
+  font-size:0.6875rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.25rem 0.6rem;border-radius:999px;
+}
+.tag-rx{background:var(--amber-soft);color:var(--amber);}
+.tag-otc{background:var(--accent-soft);color:var(--accent);}
+
+/* ---------- kroki ---------- */
+.steps-band{background:var(--surface);border-block:1px solid var(--line);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);counter-reset:s;}
+@media (max-width:800px){.steps{grid-template-columns:1fr;gap:2rem;}}
+.step{display:flex;flex-direction:column;gap:0.5rem;}
+.step-n{
+  font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:var(--step--1);
+  color:var(--accent);font-variant-numeric:tabular-nums;
+  padding-bottom:0.75rem;border-bottom:2px solid var(--accent-soft);
+}
+.step h3{font-size:var(--step-1);}
+.step p{color:var(--ink-2);font-size:var(--step--1);}
+
+/* ---------- info ---------- */
+.info{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:1.25rem;}
+@media (max-width:900px){.info{grid-template-columns:1fr;}}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.75rem;display:flex;flex-direction:column;gap:1rem;
+}
+.panel h3{font-size:var(--step-1);}
+.hours{display:flex;flex-direction:column;}
+.hours li{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:0.6rem 0;border-bottom:1px solid var(--line);
+  font-size:var(--step--1);color:var(--ink-2);
+}
+.hours li:last-child{border-bottom:0;}
+.hours b{color:var(--ink);font-weight:600;}
+.hours time{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600;}
+.hours .shut{color:var(--ink-2);font-weight:500;}
+.status{
+  display:inline-flex;align-items:center;gap:0.5rem;align-self:flex-start;
+  font-size:var(--step--1);font-weight:700;padding:0.3rem 0.75rem;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);
+}
+.status .dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;}
+.status[data-open="false"]{background:var(--amber-soft);color:var(--amber);}
+address{font-style:normal;color:var(--ink-2);font-size:var(--step--1);line-height:1.8;}
+address b{color:var(--ink);font-weight:600;display:block;font-size:var(--step-0);}
+.contact-list li{padding:0.5rem 0;border-bottom:1px solid var(--line);font-size:var(--step--1);}
+.contact-list li:last-child{border-bottom:0;}
+.contact-list span{display:block;color:var(--ink-2);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;}
+.contact-list a{color:var(--accent);text-decoration:none;font-weight:700;font-variant-numeric:tabular-nums;}
+.contact-list a:hover{text-decoration:underline;}
+.note{
+  border-left:3px solid var(--amber);background:var(--amber-soft);color:var(--amber);
+  padding:0.85rem 1rem;border-radius:0 8px 8px 0;font-size:var(--step--1);font-weight:500;
+}
+
+/* ---------- mapa ---------- */
+.map-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.25rem;align-items:start;}
+@media (max-width:860px){.map-grid{grid-template-columns:1fr;}}
+.map-frame{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--map-ground);}
+.map-frame svg{width:100%;height:auto;}
+.legend li{display:flex;gap:0.7rem;padding:0.7rem 0;border-bottom:1px solid var(--line);font-size:var(--step--1);color:var(--ink-2);}
+.legend li:last-child{border-bottom:0;}
+.legend b{color:var(--ink);font-weight:600;}
+
+/* ---------- opinie ---------- */
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+@media (max-width:760px){.quotes{grid-template-columns:1fr;}}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.75rem;display:flex;flex-direction:column;gap:1rem;}
+.quote blockquote{margin:0;font-family:"Zilla Slab",Georgia,serif;font-size:var(--step-1);line-height:1.5;}
+.quote figcaption{color:var(--ink-2);font-size:var(--step--1);}
+.quote figcaption b{color:var(--ink);font-weight:600;}
+.stars{color:var(--accent);font-size:var(--step--1);letter-spacing:0.15em;}
+
+/* ---------- footer ---------- */
+footer{background:var(--surface);border-top:1px solid var(--line);padding-block:3rem 2rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--gap);margin-bottom:2.5rem;}
+@media (max-width:760px){.foot-grid{grid-template-columns:1fr;gap:2rem;}}
+.foot-grid h4{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-2);margin:0 0 0.9rem;font-weight:700;}
+.foot-grid p,.foot-grid li{font-size:var(--step--1);color:var(--ink-2);}
+.foot-grid li{padding:0.3rem 0;}
+.foot-grid a{color:var(--ink-2);text-decoration:none;}
+.foot-grid a:hover{color:var(--accent);}
+.disclaimer{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:1.25rem 0;font-size:0.75rem;line-height:1.7;color:var(--ink-2);max-width:80ch;
+}
+.foot-end{padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:0.75rem;color:var(--ink-2);}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="logo">Apteka Zdrowie</div>
-            <ul>
-                <li><a href="#uslugi">Usługi</a></li>
-                <li><a href="#kontakt">Kontakt</a></li>
-                <li><a href="#opinie">Opinie</a></li>
-            </ul>
-        </div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1.25" y="1.25" width="29.5" height="29.5" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <path d="M16 8.5v15M8.5 16h15" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      Apteka Zdrowie
+    </a>
+    <nav class="nav-links" aria-label="Główna">
+      <a href="#asortyment">Asortyment</a>
+      <a href="#recepta">E-recepta</a>
+      <a href="#godziny">Godziny</a>
+      <a href="#dojazd">Dojazd</a>
     </nav>
+    <a class="nav-tel" href="tel:+48225551234">22 555 12 34</a>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Apteka Zdrowie</h1>
-                <p>Twoja zaufana apteka online i stacjonarna</p>
-                <a href="#uslugi" class="cta-button">Poznaj nasze usługi</a>
-                <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1631549916768-4873b6b1588d?w=800&q=80" alt="Apteka">
-                </div>
-            </div>
-        </div>
-    </section>
+<main id="top">
 
-    <!-- Services Section -->
-    <section id="uslugi" class="services">
-        <div class="container">
-            <h2 class="section-title">Nasze Usługi</h2>
-            <div class="services-grid">
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde0b?w=500&q=80" alt="Szczepienia">
-                    <div class="service-content">
-                        <h3>Szczepienia</h3>
-                        <p>Profesjonalne szczepienia wykonywane przez wykwalifikowany personel medyczny</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1576091160550-112173e7f031?w=500&q=80" alt="Konsultacje">
-                    <div class="service-content">
-                        <h3>Konsultacje</h3>
-                        <p>Bezpłatne porady farmaceuty na temat leków i zdrowia</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1585461231042-5e6d1e22efce?w=500&q=80" alt="Dostawa">
-                    <div class="service-content">
-                        <h3>Dostawa na drogę</h3>
-                        <p>Szybka i dyskretna dostawa zamówionych leków</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1579154204601-01d3f2d751a0?w=500&q=80" alt="Pomiar ciśnienia">
-                    <div class="service-content">
-                        <h3>Pomiar ciśnienia</h3>
-                        <p>Bezpłatny pomiar ciśnienia tętniczego krwi</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1584308666744-24d5f3f2f5d7?w=500&q=80" alt="Recepty">
-                    <div class="service-content">
-                        <h3>Recepty</h3>
-                        <p>Realizacja recept elektronicznych i papierowych</p>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500&q=80" alt="Kosmetyka">
-                    <div class="service-content">
-                        <h3>Kosmetyka</h3>
-                        <p>Szeroki wybór kosmetyków i preparatów pielęgnacyjnych</p>
-                    </div>
-                </div>
-            </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Nowogrodzka 42 · Warszawa</p>
+          <h1>Apteka, w której lek wydaje farmaceuta.</h1>
+          <p class="lede">Leki na receptę i bez recepty, witaminy, syropy i maści. Realizujemy e-recepty, a czego nie ma na półce — sprowadzamy na następny dzień roboczy.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tel:+48225551234">Sprawdź dostępność leku</a>
+            <a class="btn btn-ghost" href="#godziny">Godziny otwarcia</a>
+          </div>
         </div>
-    </section>
 
-    <!-- Info Section -->
-    <section id="kontakt" class="info-section">
-        <div class="container">
-            <h2 class="section-title">Godziny i Kontakt</h2>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>📍 Lokalizacja</h3>
-                    <p><strong>Apteka Zdrowie</strong></p>
-                    <p>ul. Warszawska 42</p>
-                    <p>00-049 Warszawa</p>
-                    <p>Polska</p>
-                </div>
-                <div class="info-card">
-                    <h3>⏰ Godziny Otwarcia</h3>
-                    <ul class="hours-list">
-                        <li><span>Poniedziałek - Piątek</span> <span>8:00 - 21:00</span></li>
-                        <li><span>Sobota</span> <span>9:00 - 19:00</span></li>
-                        <li><span>Niedziela</span> <span>10:00 - 18:00</span></li>
-                        <li><span>Święta</span> <span>Zamknięte</span></li>
-                    </ul>
-                </div>
-                <div class="info-card">
-                    <h3>📞 Kontakt</h3>
-                    <p><strong>Telefon:</strong></p>
-                    <p><a href="tel:+48225551234" style="color: #2ecc71; text-decoration: none;">+48 22 555 1234</a></p>
-                    <p style="margin-top: 1rem;"><strong>Email:</strong></p>
-                    <p><a href="mailto:info@aptekzdrowie.pl" style="color: #2ecc71; text-decoration: none;">info@aptekzdrowie.pl</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <div class="hero-art">
+          <!-- regał apteczny -->
+          <svg class="hero-ill" viewBox="0 0 400 300" role="img" aria-label="Regał apteczny ze słojami, butelkami i opakowaniami leków">
+            <!-- półka górna -->
+            <g>
+              <!-- słój -->
+              <rect x="34" y="60" width="42" height="10" rx="3" fill="var(--ill-accent)"/>
+              <rect x="28" y="70" width="54" height="58" rx="7" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="28" y="88" width="54" height="24" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M55 93v14M48 100h14" stroke="var(--ill-accent)" stroke-width="3" stroke-linecap="round"/>
+              <!-- butelka wysoka -->
+              <rect x="106" y="44" width="18" height="10" rx="3" fill="var(--ill-accent)"/>
+              <rect x="108" y="54" width="14" height="14" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="96" y="66" width="38" height="62" rx="7" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="96" y="88" width="38" height="22" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M103 95h24M103 103h14" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+              <!-- pudełko -->
+              <rect x="152" y="76" width="52" height="52" rx="5" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M152 94h52" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="162" y="104" width="28" height="5" rx="2.5" fill="var(--ill-accent)"/>
+              <rect x="162" y="114" width="16" height="5" rx="2.5" fill="var(--ill-line)" opacity=".35"/>
+              <!-- kolba -->
+              <rect x="238" y="48" width="16" height="9" rx="3" fill="var(--ill-accent)"/>
+              <rect x="240" y="57" width="12" height="16" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="246" cy="100" r="28" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M222 100a24 24 0 0 0 48 0" fill="var(--ill-accent)" opacity=".22"/>
+              <!-- puszka -->
+              <rect x="292" y="84" width="60" height="44" rx="6" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="292" y="98" width="60" height="16" fill="var(--ill-accent)" opacity=".85"/>
+            </g>
+            <path d="M18 130h364" stroke="var(--ill-line)" stroke-width="5" stroke-linecap="round"/>
 
-    <!-- Map Section -->
-    <section class="map-section">
-        <div class="container">
-            <h2 class="section-title">Nasza Lokalizacja</h2>
-            <div class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2440.5282649329426!2d21.01868091558532!3d52.22959907177036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc1e2c8e1234%3A0x1234567890abcdef!2sWarszawska%2042%2C%2000-049%20Warszawa!5e0!3m2!1spl!2spl!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
+            <!-- półka dolna -->
+            <g>
+              <!-- blister -->
+              <rect x="30" y="196" width="92" height="52" rx="7" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="52" cy="212" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <circle cx="76" cy="212" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <circle cx="100" cy="212" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <circle cx="52" cy="232" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <circle cx="76" cy="232" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <circle cx="100" cy="232" r="7" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2"/>
+              <!-- tubka -->
+              <rect x="158" y="164" width="20" height="14" rx="3" fill="var(--ill-accent)"/>
+              <path d="M154 178h28l8 52h-44z" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="142" y="230" width="52" height="18" rx="3" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M154 234v10M166 234v10M178 234v10" stroke="var(--ill-line)" stroke-width="2" opacity=".4"/>
+              <!-- syrop -->
+              <rect x="228" y="160" width="20" height="12" rx="3" fill="var(--ill-accent)"/>
+              <rect x="230" y="172" width="16" height="14" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="214" y="184" width="48" height="64" rx="8" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="214" y="204" width="48" height="26" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M222 212h32M222 221h18" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+              <!-- pudełka stos -->
+              <rect x="286" y="176" width="70" height="34" rx="5" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="298" y="188" width="30" height="5" rx="2.5" fill="var(--ill-accent)"/>
+              <rect x="286" y="214" width="70" height="34" rx="5" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="298" y="226" width="20" height="5" rx="2.5" fill="var(--ill-line)" opacity=".35"/>
+            </g>
+            <path d="M18 250h364" stroke="var(--ill-line)" stroke-width="5" stroke-linecap="round"/>
+          </svg>
         </div>
-    </section>
+      </div>
 
-    <!-- Testimonials Section -->
-    <section id="opinie" class="testimonials">
-        <div class="container">
-            <h2 class="section-title">Opinie Naszych Klientów</h2>
-            <div class="testimonials-grid">
-                <div class="testimonial">
-                    <div class="testimonial-image">👩</div>
-                    <div class="rating">⭐⭐⭐⭐⭐</div>
-                    <p>"Świetna obsługa, miły personel i zawsze pełna dostępność leków. Polecam!"</p>
-                    <div class="testimonial-author">Anna Kowalski</div>
-                </div>
-                <div class="testimonial">
-                    <div class="testimonial-image">👨</div>
-                    <div class="rating">⭐⭐⭐⭐⭐</div>
-                    <p>"Profesjonalne podejście do pacjentów. Farmaceuci zawsze chętni udzielić porady."</p>
-                    <div class="testimonial-author">Piotr Lewandowski</div>
-                </div>
-                <div class="testimonial">
-                    <div class="testimonial-image">👩</div>
-                    <div class="rating">⭐⭐⭐⭐⭐</div>
-                    <p>"Szybka dostawa, bezpieczne pakowanie. Jestem bardzo zadowolony z usług!"</p>
-                    <div class="testimonial-author">Maria Nowak</div>
-                </div>
-            </div>
+      <dl class="facts">
+        <div class="fact">
+          <dt>2009</dt>
+          <dd>Rok otwarcia apteki przy Nowogrodzkiej</dd>
         </div>
-    </section>
+        <div class="fact">
+          <dt>4 200</dt>
+          <dd>Preparatów dostępnych od ręki</dd>
+        </div>
+        <div class="fact">
+          <dt>24 h</dt>
+          <dd>Sprowadzamy lek spoza magazynu</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>O Nas</h4>
-                    <p>Apteka Zdrowie to nowoczesna apteka z 15-letnim doświadczeniem na rynku. Nasz zespół profesjonalistów zawsze gotów udzielić porady.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Szybkie Linki</h4>
-                    <ul>
-                        <li><a href="#uslugi">Usługi</a></li>
-                        <li><a href="#kontakt">Kontakt</a></li>
-                        <li><a href="#opinie">Opinie</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Informacje</h4>
-                    <ul>
-                        <li><a href="#">Polityka Prywatności</a></li>
-                        <li><a href="#">Warunki Użytkowania</a></li>
-                        <li><a href="#">Realizacja Recept</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 Apteka Zdrowie. Wszelkie prawa zastrzeżone.</p>
-            </div>
+  <!-- ASORTYMENT -->
+  <section class="band" id="asortyment">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Asortyment</p>
+        <h2>Co znajdziesz na naszych półkach</h2>
+        <p class="lede">Prowadzimy wyłącznie leki i preparaty lecznicze. Przy każdej grupie zaznaczamy, czy potrzebna jest recepta.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Opakowanie leku i recepta">
+              <rect x="14" y="46" width="66" height="54" rx="5" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M14 64h66" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="26" y="74" width="32" height="5" rx="2.5" fill="var(--ill-accent)"/>
+              <rect x="26" y="85" width="18" height="5" rx="2.5" fill="var(--ill-line)" opacity=".35"/>
+              <rect x="76" y="18" width="62" height="78" rx="5" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <text x="89" y="48" font-family="Zilla Slab,Georgia,serif" font-size="24" font-weight="700" fill="var(--ill-accent)">Rx</text>
+              <path d="M89 62h36M89 72h36M89 82h22" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Leki na receptę</h3>
+            <p>Pełna realizacja e-recept i recept papierowych, także refundowanych oraz na leki psychotropowe.</p>
+            <span class="tag tag-rx">Wymagana recepta</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Blister z tabletkami">
+              <rect x="26" y="26" width="108" height="68" rx="9" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="44" cy="48" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="68" cy="48" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="92" cy="48" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="116" cy="48" r="9" fill="var(--ill-accent)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="44" cy="72" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="68" cy="72" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="92" cy="72" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="116" cy="72" r="9" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Leki bez recepty</h3>
+            <p>Przeciwbólowe, przeciwgorączkowe, na przeziębienie, żołądkowe i alergiczne — wydawane po rozmowie o dawkowaniu.</p>
+            <span class="tag tag-otc">Bez recepty</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Słoik z kapsułkami">
+              <rect x="34" y="26" width="52" height="12" rx="3.5" fill="var(--ill-accent)"/>
+              <rect x="28" y="38" width="64" height="62" rx="8" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="28" y="58" width="64" height="26" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M60 64v14M53 71h14" stroke="var(--ill-accent)" stroke-width="3" stroke-linecap="round"/>
+              <g transform="rotate(-18 121 56)">
+                <rect x="104" y="48" width="34" height="16" rx="8" fill="var(--ill-accent)"/>
+                <path d="M121 48h9a8 8 0 0 1 0 16h-9z" fill="var(--ill-paper)"/>
+                <rect x="104" y="48" width="34" height="16" rx="8" fill="none" stroke="var(--ill-line)" stroke-width="2.5"/>
+                <path d="M121 48v16" stroke="var(--ill-line)" stroke-width="2.5"/>
+              </g>
+              <g transform="rotate(15 121 84)">
+                <rect x="104" y="76" width="34" height="16" rx="8" fill="var(--ill-accent)"/>
+                <path d="M121 76h9a8 8 0 0 1 0 16h-9z" fill="var(--ill-paper)"/>
+                <rect x="104" y="76" width="34" height="16" rx="8" fill="none" stroke="var(--ill-line)" stroke-width="2.5"/>
+                <path d="M121 76v16" stroke="var(--ill-line)" stroke-width="2.5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Witaminy i suplementy</h3>
+            <p>Witamina D, żelazo, magnez, preparaty dla kobiet w ciąży. Doradzamy, czego nie łączyć z Twoimi lekami.</p>
+            <span class="tag tag-otc">Bez recepty</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Butelka syropu z miarką">
+              <rect x="52" y="16" width="24" height="12" rx="3.5" fill="var(--ill-accent)"/>
+              <rect x="56" y="28" width="16" height="18" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="38" y="44" width="52" height="58" rx="9" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="38" y="62" width="52" height="26" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M46 70h36M46 79h20" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+              <path d="M102 62h34l-5 40h-24z" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M104 78h30" stroke="var(--ill-accent)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M105 88h28" stroke="var(--ill-line)" stroke-width="2" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Syropy i krople</h3>
+            <p>Preparaty na kaszel, gardło i nos, krople do oczu i uszu. Miarki i aplikatory dodajemy do opakowania.</p>
+            <span class="tag tag-otc">Bez recepty</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Lek dla dzieci ze strzykawką dozującą">
+              <rect x="44" y="22" width="20" height="11" rx="3" fill="var(--ill-accent)"/>
+              <rect x="46" y="33" width="16" height="14" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="28" y="46" width="52" height="56" rx="9" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <rect x="28" y="64" width="52" height="24" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <circle cx="42" cy="76" r="4" fill="var(--ill-accent)"/>
+              <path d="M54 72h18M54 81h11" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+              <g transform="rotate(-22 118 62)">
+                <rect x="94" y="54" width="46" height="17" rx="4" fill="var(--ill-paper)" stroke="var(--ill-line)" stroke-width="2.5"/>
+                <rect x="96" y="56" width="20" height="13" rx="2" fill="var(--ill-accent)" opacity=".85"/>
+                <path d="M124 54v17M132 54v17" stroke="var(--ill-line)" stroke-width="2" opacity=".4"/>
+                <path d="M140 62h12" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Leki dla dzieci</h3>
+            <p>Zawiesiny, czopki i krople w dawkach dziecięcych. Zawsze przeliczymy dawkę na wagę dziecka.</p>
+            <span class="tag tag-otc">Bez recepty</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-art">
+            <svg viewBox="0 0 160 120" role="img" aria-label="Tubka maści">
+              <rect x="70" y="16" width="20" height="15" rx="3" fill="var(--ill-accent)"/>
+              <path d="M66 31h28l8 50H58z" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="64" y="46" width="32" height="6" rx="3" fill="var(--ill-accent)" opacity=".85"/>
+              <path d="M66 60h26" stroke="var(--ill-line)" stroke-width="2.5" stroke-linecap="round" opacity=".4"/>
+              <rect x="54" y="81" width="52" height="19" rx="3" fill="var(--ill-fill)" stroke="var(--ill-line)" stroke-width="2.5"/>
+              <path d="M66 85v11M78 85v11M90 85v11" stroke="var(--ill-line)" stroke-width="2" opacity=".4"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3>Maści i żele</h3>
+            <p>Preparaty przeciwzapalne, na stłuczenia, oparzenia i zmiany skórne. Także maści recepturowe na zamówienie.</p>
+            <span class="tag tag-rx">Część na receptę</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- E-RECEPTA -->
+  <section class="band steps-band" id="recepta">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Jak to działa</p>
+        <h2>Odbiór leku z e-recepty w trzech krokach</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <p class="step-n">Krok 01</p>
+          <h3>Podaj kod</h3>
+          <p>Czterocyfrowy kod e-recepty i numer PESEL — telefonicznie albo przy okienku. Wystarczy SMS od lekarza.</p>
         </div>
-    </footer>
+        <div class="step">
+          <p class="step-n">Krok 02</p>
+          <h3>Sprawdzamy dostępność</h3>
+          <p>Jeśli leku nie ma na stanie, zamawiamy go w hurtowni i dzwonimy, gdy dotrze — zwykle następnego dnia roboczego.</p>
+        </div>
+        <div class="step">
+          <p class="step-n">Krok 03</p>
+          <h3>Odbierasz z opisem</h3>
+          <p>Farmaceuta tłumaczy dawkowanie, porę przyjmowania i możliwe interakcje z pozostałymi Twoimi lekami.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GODZINY / KONTAKT -->
+  <section class="band" id="godziny">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Godziny i kontakt</p>
+        <h2>Kiedy i gdzie nas zastaniesz</h2>
+      </div>
+
+      <div class="info">
+        <div class="panel">
+          <h3>Godziny otwarcia</h3>
+          <p class="status" id="status" data-open="true"><span class="dot"></span><span id="status-text">Sprawdzanie…</span></p>
+          <ul class="hours">
+            <li><b>Poniedziałek – piątek</b><time datetime="08:00/20:00">8:00 – 20:00</time></li>
+            <li><b>Sobota</b><time datetime="09:00/15:00">9:00 – 15:00</time></li>
+            <li><b>Niedziela</b><span class="shut">nieczynne</span></li>
+            <li><b>Święta</b><span class="shut">nieczynne</span></li>
+          </ul>
+          <p class="note">Dyżur nocny pełni apteka przy ul. Marszałkowska 21 — czynna całą dobę.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Adres</h3>
+          <address>
+            <b>Apteka Zdrowie</b>
+            ul. Nowogrodzka 42<br>
+            00-695 Warszawa<br>
+            Śródmieście
+          </address>
+          <p style="color:var(--ink-2);font-size:var(--step--1);">Wejście od ulicy, bez progu. Podjazd dla wózków od strony podwórza.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Kontakt</h3>
+          <ul class="contact-list">
+            <li><span>Telefon</span><a href="tel:+48225551234">22 555 12 34</a></li>
+            <li><span>E-mail</span><a href="mailto:kontakt@aptekazdrowie.example">kontakt@aptekazdrowie.example</a></li>
+            <li><span>Zamówienia leków</span><a href="tel:+48225551235">22 555 12 35</a></li>
+          </ul>
+          <p style="color:var(--ink-2);font-size:var(--step--1);">Telefon odbieramy w godzinach pracy apteki. Poza nimi zostaw wiadomość — oddzwonimy rano.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOJAZD -->
+  <section class="band" id="dojazd" style="background:var(--surface);border-block:1px solid var(--line);">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Dojazd</p>
+        <h2>Nowogrodzka 42, róg Poznańskiej</h2>
+      </div>
+
+      <div class="map-grid">
+        <div class="map-frame">
+          <svg viewBox="0 0 800 440" role="img" aria-label="Plan okolicy: apteka na rogu Nowogrodzkiej i Poznańskiej">
+            <rect width="800" height="440" fill="var(--map-ground)"/>
+
+            <!-- ulice -->
+            <path d="M0 232h800" stroke="var(--map-street)" stroke-width="52"/>
+            <path d="M520 0v440" stroke="var(--map-street)" stroke-width="42"/>
+            <path d="M0 396h800" stroke="var(--map-street)" stroke-width="30"/>
+            <path d="M180 0v206" stroke="var(--map-street)" stroke-width="26"/>
+
+            <!-- osie jezdni -->
+            <path d="M0 232h800" stroke="var(--map-line)" stroke-width="2" stroke-dasharray="16 14"/>
+            <path d="M520 0v440" stroke="var(--map-line)" stroke-width="2" stroke-dasharray="16 14"/>
+
+            <!-- budynki -->
+            <g fill="var(--map-build)">
+              <rect x="40" y="52" width="118" height="128" rx="4"/>
+              <rect x="206" y="52" width="132" height="60" rx="4"/>
+              <rect x="206" y="128" width="132" height="52" rx="4"/>
+              <rect x="360" y="52" width="132" height="128" rx="4"/>
+              <rect x="556" y="60" width="96" height="120" rx="4"/>
+              <rect x="676" y="60" width="88" height="120" rx="4"/>
+              <rect x="40" y="288" width="150" height="86" rx="4"/>
+              <rect x="214" y="288" width="120" height="86" rx="4"/>
+              <rect x="360" y="288" width="132" height="86" rx="4"/>
+              <rect x="556" y="288" width="208" height="86" rx="4"/>
+            </g>
+
+            <!-- apteka: budynek narożny -->
+            <rect x="404" y="128" width="88" height="52" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>
+
+            <!-- pinezka -->
+            <g>
+              <path d="M448 74a26 26 0 0 1 26 26c0 19-26 44-26 44s-26-25-26-44a26 26 0 0 1 26-26z" fill="var(--accent)"/>
+              <path d="M448 88v24M436 100h24" stroke="var(--accent-contrast)" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- przystanek -->
+            <g>
+              <circle cx="624" cy="232" r="11" fill="var(--map-ground)" stroke="var(--accent)" stroke-width="4"/>
+              <rect x="620" y="226" width="8" height="12" rx="2" fill="var(--accent)"/>
+            </g>
+
+            <!-- parking -->
+            <g>
+              <rect x="112" y="248" width="34" height="34" rx="6" fill="var(--map-ground)" stroke="var(--map-line)" stroke-width="3"/>
+              <text x="121" y="272" font-family="Karla,sans-serif" font-size="20" font-weight="700" fill="var(--ink-2)">P</text>
+            </g>
+
+            <!-- podpisy -->
+            <g font-family="Karla,sans-serif" font-weight="700" fill="var(--ink-2)" font-size="15" letter-spacing="1">
+              <text x="44" y="226">NOWOGRODZKA</text>
+              <text x="536" y="352" transform="rotate(-90 536 352)">POZNAŃSKA</text>
+              <text x="44" y="390">HOŻA</text>
+              <text x="640" y="258" font-size="13" font-weight="600">przystanek</text>
+              <text x="112" y="302" font-size="13" font-weight="600">parking</text>
+            </g>
+            <text x="404" y="200" font-family="Zilla Slab,Georgia,serif" font-size="17" font-weight="700" fill="var(--accent)">Apteka Zdrowie</text>
+          </svg>
+        </div>
+
+        <div class="panel">
+          <h3>Jak dojechać</h3>
+          <ul class="legend">
+            <li><b>Autobus</b> 131, 507 — przystanek Poznańska, 120 m od wejścia.</li>
+            <li><b>Metro</b> Centrum (M1), 8 minut pieszo ul. Nowogrodzką.</li>
+            <li><b>Samochód</b> Strefa płatnego parkowania, miejsca od strony ul. Hożej.</li>
+            <li><b>Rower</b> Stojaki bezpośrednio przed wejściem do apteki.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Nowogrodzka+42+Warszawa" target="_blank" rel="noopener">Otwórz w Mapach Google</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIE -->
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Opinie</p>
+        <h2>Co mówią nasi pacjenci</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <p class="stars" aria-label="Ocena 5 na 5">★★★★★</p>
+          <blockquote>„Zabrakło mojego leku na nadciśnienie, pani magister zamówiła go od ręki i zadzwoniła następnego dnia rano. Tak to powinno wyglądać.”</blockquote>
+          <figcaption><b>Anna K.</b> · pacjentka od 2016</figcaption>
+        </figure>
+        <figure class="quote">
+          <p class="stars" aria-label="Ocena 5 na 5">★★★★★</p>
+          <blockquote>„Farmaceuta sprawdził, że dwa leki od różnych lekarzy się wykluczają. Nikt wcześniej mi tego nie powiedział.”</blockquote>
+          <figcaption><b>Piotr L.</b> · pacjent od 2021</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Apteka Zdrowie</h4>
+        <p>Apteka ogólnodostępna prowadzona nieprzerwanie od 2009 roku przy ul. Nowogrodzkiej 42 w Warszawie. Kierownik apteki: mgr farm. Katarzyna Wrona.</p>
+      </div>
+      <div>
+        <h4>Na skróty</h4>
+        <ul>
+          <li><a href="#asortyment">Asortyment</a></li>
+          <li><a href="#recepta">Odbiór e-recepty</a></li>
+          <li><a href="#godziny">Godziny otwarcia</a></li>
+          <li><a href="#dojazd">Dojazd</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informacje</h4>
+        <ul>
+          <li><a href="#godziny">Kontakt</a></li>
+          <li><a href="#">Polityka prywatności</a></li>
+          <li><a href="#">Reklamacje i zwroty leków</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">Przed użyciem zapoznaj się z treścią ulotki dołączonej do opakowania bądź skonsultuj się z lekarzem lub farmaceutą, gdyż każdy lek niewłaściwie stosowany zagraża Twojemu życiu lub zdrowiu. Strona ma charakter informacyjny i nie stanowi reklamy apteki ani produktów leczniczych.</p>
+
+    <div class="foot-end">
+      <span>© 2026 Apteka Zdrowie</span>
+      <span>Strona przykładowa — dane kontaktowe są fikcyjne</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // [niedziela, pon, wt, śr, czw, pt, sob] — godziny otwarcia w minutach
+  var plan = [null,[480,1200],[480,1200],[480,1200],[480,1200],[480,1200],[540,900]];
+  var el = document.getElementById('status');
+  var txt = document.getElementById('status-text');
+  if(!el || !txt) return;
+
+  function refresh(){
+    var now = new Date();
+    var today = plan[now.getDay()];
+    var mins = now.getHours()*60 + now.getMinutes();
+    var open = !!today && mins >= today[0] && mins < today[1];
+    el.setAttribute('data-open', open ? 'true' : 'false');
+    if(open){
+      var h = Math.floor(today[1]/60);
+      txt.textContent = 'Otwarte teraz — do ' + h + ':00';
+    } else {
+      txt.textContent = 'Zamknięte';
+    }
+  }
+  refresh();
+  setInterval(refresh, 60000);
+})();
+</script>
+
 </body>
 </html>
